@@ -1285,11 +1285,33 @@ export default function HostDashboard({ user }) {
               )}
             </div>
 
-            {/* Section 2: Identity & Document Proof Attachment */}
-            <h4 style={{ fontSize: '0.9rem', color: '#2563eb', marginTop: '1rem' }}>2. Identity & Document Proof Attachment</h4>
+            {/* Section 2: Identity & Document Proof Attachment (Issue #80: Optional) */}
+            <h4 style={{ fontSize: '0.9rem', color: '#2563eb', marginTop: '1rem' }}>2. Identity & ID Proof Details (Optional)</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.8rem', marginBottom: '0.6rem' }}>
+              <label>
+                ID Document Type (Optional)
+                <select value={idType} onChange={(e) => setIdType(e.target.value)}>
+                  <option value="Aadhaar">Aadhaar Card</option>
+                  <option value="Voter ID">Voter ID</option>
+                  <option value="Driving License">Driving License</option>
+                  <option value="Passport">Passport</option>
+                  <option value="PAN Card">PAN Card</option>
+                  <option value="Other">Other Official ID</option>
+                </select>
+              </label>
+              <label>
+                ID Document Number (Optional)
+                <input
+                  type="text"
+                  placeholder="e.g. XXXX-XXXX-XXXX"
+                  value={idCardNumber}
+                  onChange={(e) => setIdCardNumber(e.target.value)}
+                />
+              </label>
+            </div>
             <div style={{ marginTop: '0.5rem', background: '#f8fafc', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }}>
               <label style={{ fontWeight: 'bold', fontSize: '0.85rem', color: '#334155', display: 'block', marginBottom: '0.4rem' }}>
-                📄 Upload Document or Snap Photo
+                📄 Upload ID Proof Document or Snap Photo (Optional)
               </label>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
                 <label className="button" style={{ margin: 0, padding: '0.45rem 1rem', fontSize: '0.82rem', background: '#2563eb', borderColor: '#2563eb', color: 'white', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 'bold' }}>

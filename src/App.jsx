@@ -18,13 +18,15 @@ export default function App() {
   const [isChangePasswordOpen, setIsChangePasswordOpen] = useState(false);
 
   const params = new URLSearchParams(window.location.search);
+  const hashStr = window.location.hash || '';
   const passCodeFromUrl = params.get('pass') || (window.location.pathname.startsWith('/pass/') ? window.location.pathname.replace('/pass/', '') : null);
   const inviteParam = params.get('invite');
   const tokenParam = params.get('token');
   const hostIdParam = params.get('host_id');
 
-  // Issue #40: Strict route matching - ?invite=false must NOT load the guest invite form
-  const isInviteRoute = inviteParam === 'true' || (inviteParam !== 'false' && (window.location.pathname.startsWith('/invite') || (tokenParam && tokenParam.startsWith('inv')) || (hostIdParam && hostIdParam !== '1')));
+  // Issue #40 & #78: Resilient route matching - support queries, paths, and hashes
+  const hasInviteInHash = hashStr.includes('invite') || hashStr.includes('token=inv');
+  const isInviteRoute = inviteParam === 'true' || hasInviteInHash || (inviteParam !== 'false' && (window.location.pathname.startsWith('/invite') || (tokenParam && tokenParam.startsWith('inv')) || (hostIdParam && hostIdParam !== '1')));
   
   const resetTokenFromUrl = params.get('reset_token') || (inviteParam !== 'true' && tokenParam && !tokenParam.startsWith('inv') ? tokenParam : '');
   const isResetPasswordRoute = window.location.pathname.includes('/reset-password') || (inviteParam !== 'true' && (params.has('reset_token') || (params.has('token') && !tokenParam?.startsWith('inv'))));
